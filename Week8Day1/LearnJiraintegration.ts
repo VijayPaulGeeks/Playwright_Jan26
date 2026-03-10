@@ -1,4 +1,6 @@
 import axios from "axios"
+import * as dotenv from "dotenv"
+dotenv.config({path:"data/jiratoke.env"})
 
 
 const endpoint = "https://manual-testing-demoproject.atlassian.net/rest/api/2/issue"
@@ -28,8 +30,9 @@ async function createIssue(summary: string, description: string) {
             "Content-Type": "application/json"
         },
         auth: {
-            "username": "ravindranr90@gmail.com",
-            "password": "ATATT3xFfGF0NYoH15dhnegUbqR2hVLhUEXiafw_tQ_8-CZ6glbvUDgJTfCdwW-1kM8EhciHtPQVtHS41--g2qhra9QLzBBN_0MYEq5CNlLR21pJEJYw6TvBeWlMefW7oO87P-jhv4W4IHQNUTysXcQKCzqYgMAQWmiFPsEw_AuR3XQNfgjMH78=793E352F"
+           // Access the variables using process.env
+                "username": process.env.JR_Username as string,
+                "password": process.env.JR_Password as string 
         }
     })
 

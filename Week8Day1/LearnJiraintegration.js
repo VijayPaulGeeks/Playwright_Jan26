@@ -37,6 +37,8 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var axios_1 = require("axios");
+var dotenv = require("dotenv");
+dotenv.config({ path: "data/jiratoke.env" });
 var endpoint = "https://manual-testing-demoproject.atlassian.net/rest/api/2/issue";
 function createIssue(summary, description) {
     return __awaiter(this, void 0, void 0, function () {
@@ -59,8 +61,9 @@ function createIssue(summary, description) {
                             "Content-Type": "application/json"
                         },
                         auth: {
-                            "username": "ravindranr90@gmail.com",
-                            "password": "ATATT3xFfGF0NYoH15dhnegUbqR2hVLhUEXiafw_tQ_8-CZ6glbvUDgJTfCdwW-1kM8EhciHtPQVtHS41--g2qhra9QLzBBN_0MYEq5CNlLR21pJEJYw6TvBeWlMefW7oO87P-jhv4W4IHQNUTysXcQKCzqYgMAQWmiFPsEw_AuR3XQNfgjMH78=793E352F"
+                            // Access the variables using process.env
+                            "username": process.env.JR_Username,
+                            "password": process.env.JR_Password
                         }
                     })];
                 case 1:
